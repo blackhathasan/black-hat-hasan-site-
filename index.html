@@ -1,86 +1,722 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><meta name="description" content="Black Hat Hasan — ethical cyber learning, Termux guides, tools, and safe practice labs.">
-<title>Black Hat Hasan // Cyber Lab</title>
-<style>
-:root{color-scheme:dark;--bg:#08090d;--panel:#101219;--panel2:#151821;--red:#ff3155;--blue:#51d9ff;--text:#f1f3fa;--muted:#9ca4b8;--line:#292d3b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--glow:0 0 28px #ff315526}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}.bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(#51d9ff08 1px,transparent 1px),linear-gradient(90deg,#51d9ff08 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(#000,transparent 82%)}.orb{position:fixed;z-index:-1;pointer-events:none;width:360px;height:360px;border-radius:50%;filter:blur(95px);opacity:.11;animation:drift 14s ease-in-out infinite alternate}.orb.one{background:var(--red);top:5%;left:-220px}.orb.two{background:var(--blue);top:48%;right:-250px;animation-delay:-6s}@keyframes drift{to{transform:translate(80px,60px) scale(1.2)}}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
-header{height:72px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15;background:#08090ddd;backdrop-filter:blur(16px)}.brand{font:800 .9rem var(--mono);letter-spacing:.045em}.brand b{color:var(--red)}.brand i{font-style:normal;color:var(--blue)}nav{display:flex;align-items:center;gap:20px;color:var(--muted);font: .78rem var(--mono)}nav a{transition:color .2s}nav a:hover{color:var(--blue)}.sound-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;background:#11131b;color:var(--blue);padding:7px 10px;font:.7rem var(--mono);cursor:pointer;transition:.2s}.sound-toggle:hover{border-color:var(--blue);box-shadow:0 0 16px #51d9ff22}
-.hero{min-height:590px;display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;gap:36px;padding:70px 0 76px}.hero-copy{width:min(850px,100%);text-align:center}.hero-copy .intro{margin-left:auto;margin-right:auto}.hero-copy .actions,.hero-copy .pills{justify-content:center}.console{width:min(650px,100%)}.eyebrow,.kicker{color:var(--blue);font:.72rem var(--mono);letter-spacing:.15em;text-transform:uppercase}.eyebrow:before{content:'[ SYSTEM ONLINE ] ';color:var(--red)}h1{font-size:clamp(1.9rem,7.3vw,5.6rem);line-height:1;letter-spacing:-.075em;margin:20px 0 14px;white-space:nowrap}h1 .red{color:var(--red);text-shadow:0 0 32px #ff31553d}h1 .blue{color:var(--blue);text-shadow:0 0 32px #51d9ff38}.subtitle{font:clamp(.95rem,2vw,1.2rem) var(--mono);color:#d7d9e4}.cursor{display:inline-block;width:8px;height:1em;background:var(--red);vertical-align:-.12em;margin-left:5px;animation:blink 1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}.intro{color:var(--muted);max-width:570px;margin:20px 0 25px}.actions{display:flex;flex-wrap:wrap;gap:11px}.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border:1px solid var(--line);border-radius:8px;background:#11131b;color:var(--text);font-weight:750;font-size:.87rem;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}.btn:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 25px #51d9ff19}.btn.primary{background:var(--red);color:#16080d;border-color:var(--red);box-shadow:var(--glow)}.btn.primary:hover{box-shadow:0 0 35px #ff31554d}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.pill{border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:#afb5c7;font:.66rem var(--mono)}.pill:before{content:'● ';font-size:.56rem;color:var(--red)}
-.console{border:1px solid #343947;border-radius:12px;background:#0c0e14;box-shadow:0 25px 80px #0009,0 0 45px #ff31550b;overflow:hidden;transform:perspective(900px) rotateY(-3deg);transition:transform .5s,border-color .3s}.console:hover{transform:perspective(900px) rotateY(0);border-color:#5a3540}.console-head{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid #292d3b;color:var(--muted);font:.7rem var(--mono)}.lamp{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px #ff315580}.lamp:nth-child(2){background:#f2c35e;box-shadow:0 0 9px #f2c35e55}.lamp:nth-child(3){background:var(--blue);box-shadow:0 0 9px #51d9ff55}.console-head span{margin-left:auto}.console-screen{padding:22px 18px;min-height:270px;font:.76rem/2 var(--mono);color:#aeb7cb}.console-screen .r{color:var(--red)}.console-screen .b{color:var(--blue)}.console-screen .dim{color:#646c7d}.scanbar{height:5px;background:#1a1d27;margin:8px 0 14px;border-radius:99px;overflow:hidden}.scanbar i{display:block;width:72%;height:100%;background:linear-gradient(90deg,var(--red),var(--blue));box-shadow:0 0 12px var(--blue);animation:scan 3s ease-in-out infinite alternate}@keyframes scan{to{width:98%}}
-section{padding:38px 0 48px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:19px}.section-head h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.05em;margin:4px 0 0}.section-head p{font-size:.82rem;color:var(--muted);margin:0}.kicker{color:var(--red)}.guides{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#151821,#0d0f15);padding:20px;transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);border-color:#51414b;box-shadow:0 12px 35px #0005}.card h3{font-size:1.08rem;margin:7px 0}.card p{color:var(--muted);font-size:.86rem;margin:0 0 11px}.code{position:relative;margin-top:11px;padding:13px 46px 13px 13px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #272c39;border-radius:7px;background:#090b10;color:#cbd9e8;font:.73rem/1.72 var(--mono)}.code:before{content:'$ ';color:var(--red)}.code .copy{position:absolute;right:7px;top:7px;border:1px solid #333949;border-radius:5px;padding:4px 7px;background:#141722;color:var(--blue);font:.65rem var(--mono);cursor:pointer}.code .copy:hover{border-color:var(--blue)}.small{font-size:.74rem!important;margin-top:9px!important;color:#8c95a8!important}.notice{padding:11px 13px;margin-top:13px;border-left:2px solid var(--blue);background:#51d9ff0a;color:#aeb7c9;font-size:.8rem}
-.practice{border:1px solid #373846;border-radius:11px;overflow:hidden;background:#090b10;box-shadow:0 20px 55px #0007}.practice-head{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#12141c;border-bottom:1px solid #292d3b;color:var(--muted);font:.69rem var(--mono)}.practice-head b{color:var(--red);font-weight:500}.practice-output{height:225px;overflow-y:auto;padding:14px 16px;color:#c2c8d5;font:.75rem/1.8 var(--mono)}.line{white-space:pre-wrap;overflow-wrap:anywhere}.line.prompt{color:var(--blue)}.line.note{color:#7d8798}.line.result{color:#c2c8d5}.cmd-form{display:flex;gap:9px;padding:11px;border-top:1px solid #292d3b}.cmd-form label{font:.8rem var(--mono);color:var(--red)}.cmd-form input{flex:1;min-width:0;border:1px solid #292d3b;border-radius:6px;background:#0d0f15;color:var(--text);padding:9px;font:.75rem var(--mono);outline:none}.cmd-form input:focus{border-color:var(--blue)}.cmd-form button{border:1px solid #623342;border-radius:6px;background:#24131a;color:var(--red);padding:0 13px;font:.7rem var(--mono);cursor:pointer;transition:.2s}.cmd-form button:hover{background:#381b25;border-color:var(--red)}.terminal-hint{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.terminal-hint button{border:1px solid var(--line);background:#101219;color:var(--muted);border-radius:5px;padding:4px 8px;font:.65rem var(--mono);cursor:pointer}.terminal-hint button:hover{color:var(--blue);border-color:var(--blue)}
-.tools,.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.tool,.lab{display:block;border:1px solid var(--line);border-radius:10px;background:#101219;padding:16px;transition:.22s}.tool:hover,.lab:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 10px 30px #ff315510}.tool-tag{font:.63rem var(--mono);letter-spacing:.08em;color:var(--blue);text-transform:uppercase}.tool h3,.lab h3{font-size:.98rem;margin:8px 0 4px}.tool p,.lab p{font-size:.79rem;color:var(--muted);margin:0}.tool .link,.lab a{display:inline-block;margin-top:10px;color:var(--red);font:.66rem var(--mono)}.tool:hover .link,.lab:hover a{color:var(--blue)}.sources{border:1px solid var(--line);border-radius:9px;background:#101219;padding:16px;color:var(--muted);font-size:.82rem}.sources a{color:var(--blue);text-decoration:underline;text-decoration-color:#51d9ff55;text-underline-offset:3px}.sources a:hover{color:var(--red)}footer{display:flex;justify-content:space-between;gap:14px;padding:23px 0 28px;border-top:1px solid #ffffff14;color:#788092;font:.66rem var(--mono)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}.ripple{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:ripple .55s linear;pointer-events:none}@keyframes ripple{to{transform:scale(3.5);opacity:0}}@keyframes blink{50%{opacity:0}}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding:53px 0}.console{transform:none;max-width:580px}.tools,.labs{grid-template-columns:repeat(2,1fr)}nav{gap:12px}nav a:nth-child(2){display:none}.guides{grid-template-columns:1fr}}@media(max-width:520px){.wrap{width:calc(100% - 26px)}header{height:62px}.brand{font-size:.72rem}nav{font-size:.65rem;gap:8px}.sound-toggle{padding:6px 7px;font-size:.62rem}.hero{padding:42px 0 31px}section{padding:30px 0 38px}.section-head{align-items:start;flex-direction:column;gap:4px}.tools,.labs{grid-template-columns:1fr}.card{padding:16px}.console-screen{font-size:.67rem;min-height:235px;padding:17px}.practice-output{height:200px}footer{font-size:.57rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>BH-HASAN X-MD | Official Pairing & Community Center</title>
+  <meta name="description" content="BH-HASAN X-MD captures every WhatsApp lead automatically and follows up instantly, boosting conversion.">
 
-/* Subtle animated cyber background and click light */
-.bg-grid{animation:gridFlow 14s ease-in-out infinite alternate;will-change:background-position}
-.orb{animation:drift 14s ease-in-out infinite alternate,glowPulse 7s ease-in-out infinite alternate}
-.orb.two{animation-delay:-6s,-3s}
-@keyframes gridFlow{to{background-position:46px 23px,23px 46px}}
-@keyframes glowPulse{from{opacity:.12}to{opacity:.3}}
-.bg-grid:after{content:"";position:absolute;left:0;right:0;top:-24%;height:28%;background:linear-gradient(180deg,transparent,#51d9ff42 44%,#ff315526 56%,transparent);filter:blur(5px);animation:lightSweep 7s linear infinite}
-@keyframes lightSweep{to{top:112%}}
-.lit{border-color:var(--blue)!important;box-shadow:0 0 14px #51d9ffff,0 0 34px #51d9ffbb,0 0 65px #ff315577,inset 0 0 28px #51d9ff55!important;filter:brightness(1.45);transition:filter .12s,box-shadow .12s,border-color .12s}
-.tool,.lab,.btn,.cmd-form button,.terminal-hint button{position:relative;overflow:hidden}.tool:hover,.lab:hover{box-shadow:0 0 14px #51d9ff55,0 0 38px #ff315544,inset 0 0 30px #51d9ff18}.tool .link:hover,nav a:hover{text-shadow:0 0 10px #51d9ff,0 0 24px #ff3155}
-.click-glow{position:fixed;z-index:9999;width:240px;height:240px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffffffa8 0%,#51d9ffdd 10%,#51d9ff99 28%,#ff315599 48%,transparent 74%);filter:blur(2px);mix-blend-mode:screen;transform:translate(-50%,-50%) scale(.08);animation:clickGlow .95s cubic-bezier(.12,.72,.2,1) forwards}
-@keyframes clickGlow{to{transform:translate(-50%,-50%) scale(1.28);opacity:0}}
-.ripple{background:radial-gradient(circle,#51d9ff88 0%,#ff315566 48%,transparent 72%)}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-</style>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ==================== THEME: BLUE DARK (DEFAULT) ==================== */
+    :root, body.theme-dark {
+      --bg-body: #000000;
+      --bg-card: rgba(15, 15, 20, 0.95);
+      --bg-card-border: rgba(255, 255, 255, 0.08);
+      --bg-input: rgba(255, 255, 255, 0.03);
+      --bg-input-focus: rgba(59, 130, 246, 0.1);
+      --bg-server-info: rgba(59, 130, 246, 0.08);
+      --bg-server-info-border: rgba(59, 130, 246, 0.25);
+      --bg-server-option: rgba(255, 255, 255, 0.03);
+      --bg-server-option-border: rgba(255, 255, 255, 0.06);
+      --bg-server-selection: rgba(10, 10, 15, 0.98);
+      --bg-code-box: rgba(0, 0, 0, 0.6);
+      --bg-code-box-border: rgba(255, 255, 255, 0.08);
+      --bg-copy-btn: rgba(255, 255, 255, 0.05);
+      --bg-copy-btn-border: rgba(255, 255, 255, 0.15);
+      --bg-faq: rgba(255, 255, 255, 0.02);
+      --bg-faq-border: rgba(255, 255, 255, 0.06);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.85);
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --text-dim: rgba(255, 255, 255, 0.45);
+      --text-faint: rgba(255, 255, 255, 0.35);
+      --accent-1: #3b82f6;
+      --accent-2: #2563eb;
+      --accent-success: #00d4aa;
+      --input-border: rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+      --footer-border: rgba(255, 255, 255, 0.08);
+      --orb-opacity: 0.15;
+      --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --code-color: #00d4aa;
+      --active-dot: #00d4aa;
+      --verified: #1d9bf0;
+    }
+
+    /* ==================== THEME: ORIGINAL PURPLE ==================== */
+    body.theme-original {
+      --bg-body: #0a0a0f;
+      --bg-card: rgba(20, 20, 30, 0.75);
+      --bg-card-border: rgba(255, 255, 255, 0.12);
+      --bg-input: rgba(255, 255, 255, 0.05);
+      --bg-input-focus: rgba(255, 255, 255, 0.08);
+      --bg-server-info: rgba(102, 126, 234, 0.12);
+      --bg-server-info-border: rgba(102, 126, 234, 0.35);
+      --bg-server-option: rgba(255, 255, 255, 0.06);
+      --bg-server-option-border: rgba(255, 255, 255, 0.1);
+      --bg-server-selection: rgba(15, 15, 25, 0.95);
+      --bg-code-box: rgba(0, 0, 0, 0.4);
+      --bg-code-box-border: rgba(255, 255, 255, 0.1);
+      --bg-copy-btn: rgba(255, 255, 255, 0.1);
+      --bg-copy-btn-border: rgba(255, 255, 255, 0.2);
+      --bg-faq: rgba(255, 255, 255, 0.03);
+      --bg-faq-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.85);
+      --text-muted: rgba(255, 255, 255, 0.6);
+      --text-dim: rgba(255, 255, 255, 0.5);
+      --text-faint: rgba(255, 255, 255, 0.4);
+      --accent-1: #667eea;
+      --accent-2: #764ba2;
+      --accent-success: #00d4aa;
+      --input-border: rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+      --footer-border: rgba(255, 255, 255, 0.1);
+      --orb-opacity: 0.3;
+      --navbar-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      --code-color: #00d4aa;
+      --active-dot: #00d4aa;
+      --verified: #1d9bf0;
+    }
+
+    /* ==================== THEME: LIGHT ==================== */
+    body.theme-light {
+      --bg-body: #eef1f7;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-card-border: rgba(15, 23, 42, 0.08);
+      --bg-input: rgba(15, 23, 42, 0.035);
+      --bg-input-focus: rgba(102, 126, 234, 0.07);
+      --bg-server-info: rgba(102, 126, 234, 0.08);
+      --bg-server-info-border: rgba(102, 126, 234, 0.28);
+      --bg-server-option: rgba(15, 23, 42, 0.03);
+      --bg-server-option-border: rgba(15, 23, 42, 0.08);
+      --bg-server-selection: rgba(255, 255, 255, 0.98);
+      --bg-code-box: rgba(15, 23, 42, 0.035);
+      --bg-code-box-border: rgba(15, 23, 42, 0.1);
+      --bg-copy-btn: rgba(15, 23, 42, 0.05);
+      --bg-copy-btn-border: rgba(15, 23, 42, 0.1);
+      --bg-faq: rgba(15, 23, 42, 0.025);
+      --bg-faq-border: rgba(15, 23, 42, 0.06);
+      --text-primary: #0f172a;
+      --text-secondary: rgba(15, 23, 42, 0.85);
+      --text-muted: rgba(15, 23, 42, 0.62);
+      --text-dim: rgba(15, 23, 42, 0.5);
+      --text-faint: rgba(15, 23, 42, 0.42);
+      --accent-1: #667eea;
+      --accent-2: #764ba2;
+      --accent-success: #059669;
+      --input-border: rgba(15, 23, 42, 0.1);
+      --card-shadow: 0 10px 40px rgba(102, 126, 234, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --footer-border: rgba(15, 23, 42, 0.08);
+      --orb-opacity: 0.2;
+      --navbar-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --code-color: #059669;
+      --active-dot: #10b981;
+      --verified: #1d9bf0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .bg-gradient {
+      position: fixed; width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.15) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 60%),
+                  var(--bg-body);
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: fixed; width: 550px; height: 550px; border-radius: 50%;
+      filter: blur(70px); opacity: var(--orb-opacity); z-index: 1; pointer-events: none;
+    }
+    .orb-1 { top: -200px; left: -200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .orb-2 { bottom: -200px; right: -200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; height: 72px;
+      background: var(--bg-card); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--bg-card-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; z-index: 1000; box-shadow: var(--navbar-shadow);
+    }
+
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+    .nav-brand-logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      overflow: hidden; flex-shrink: 0; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .nav-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .nav-brand-text { display: flex; flex-direction: column; justify-content: center; }
+    .nav-brand-title {
+      display: flex; align-items: center; gap: 6px; font-weight: 700;
+      font-size: 16.5px; color: var(--text-primary); line-height: 1.2;
+    }
+    .verified-tick { color: var(--verified); font-size: 13.5px; filter: drop-shadow(0 0 6px rgba(29, 155, 240, 0.4)); }
+    .nav-brand-tagline { font-size: 10.5px; font-weight: 500; color: var(--text-muted); margin-top: 3px; letter-spacing: 0.3px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; position: relative; z-index: 10; }
+
+    .nav-icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--bg-input); border: 1px solid var(--input-border);
+      color: var(--text-primary); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 15px; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-icon-btn:hover { background: var(--accent-1); color: #fff; border-color: var(--accent-1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
+
+    /* THEME DROPDOWN */
+    .theme-dropdown {
+      position: absolute; top: 54px; right: 0; background: var(--bg-card);
+      backdrop-filter: blur(25px); border: 1px solid var(--bg-card-border);
+      border-radius: 16px; padding: 8px; min-width: 180px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3); z-index: 1200;
+      opacity: 0; transform: translateY(-10px) scale(0.95); pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .theme-dropdown.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .theme-dropdown-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-faint); font-weight: 600; padding: 8px 12px 6px; }
+    .theme-option {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); transition: 0.2s; border: 1px solid transparent;
+    }
+    .theme-option:hover { background: var(--bg-input-focus); color: var(--text-primary); }
+    .theme-option.active { background: rgba(102, 126, 234, 0.15); border-color: rgba(102, 126, 234, 0.35); color: var(--accent-1); font-weight: 600; }
+    .theme-option-left { display: flex; align-items: center; gap: 10px; }
+    .theme-check { font-size: 12px; color: var(--accent-1); opacity: 0; }
+    .theme-option.active .theme-check { opacity: 1; }
+
+    /* CONTAINER */
+    .container {
+      position: relative; z-index: 10; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 104px 20px 50px 20px; gap: 24px; max-width: 520px; margin: 0 auto;
+    }
+
+    .card {
+      width: 100%; background: var(--bg-card);
+      backdrop-filter: blur(20px); border: 1px solid var(--bg-card-border);
+      border-radius: 28px; padding: 34px 28px; box-shadow: var(--card-shadow);
+      position: relative; overflow: hidden; animation: slideIn 0.5s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+      background: linear-gradient(90deg, transparent, #667eea, #764ba2, #667eea, transparent);
+      background-size: 200% 100%; animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .header { text-align: center; margin-bottom: 20px; }
+    .logo-container { width: 84px; height: 84px; margin: 0 auto 16px; position: relative; }
+    .logo-ring {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      border: 3px solid transparent; border-top-color: #667eea; border-right-color: #764ba2;
+      border-radius: 50%; animation: spin 3s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .logo {
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .title {
+      font-size: 25px; font-weight: 700; margin-bottom: 5px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .subtitle { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+
+    .server-info {
+      background: var(--bg-server-info); border: 1px solid var(--bg-server-info-border);
+      border-radius: 16px; padding: 16px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: inset 0 2px 8px rgba(102, 126, 234, 0.05);
+    }
+    .server-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .server-status { font-size: 12px; color: var(--active-dot); font-family: monospace; font-weight: 500; margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+    .server-status::before { content: ''; width: 6px; height: 6px; background: var(--active-dot); border-radius: 50%; box-shadow: 0 0 8px var(--active-dot); }
+    .server-select-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none;
+      padding: 9px 18px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.35); transition: 0.25s;
+    }
+    .server-select-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5); }
+
+    /* Server Grid Modal */
+    .server-grid-modal {
+      background: var(--bg-server-selection); border: 1px solid var(--bg-card-border);
+      border-radius: 16px; padding: 14px; margin-bottom: 18px; max-height: 220px; overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .server-search-input {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--input-border);
+      padding: 10px 14px; border-radius: 10px; color: var(--text-primary); font-size: 12px;
+      margin-bottom: 10px; outline: none; transition: 0.2s;
+    }
+    .server-search-input:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15); }
+    .server-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .server-option {
+      background: var(--bg-server-option); border: 1px solid var(--bg-server-option-border);
+      padding: 8px; border-radius: 9px; text-align: center; font-size: 11px;
+      color: var(--text-secondary); cursor: pointer; transition: 0.2s; font-weight: 500;
+    }
+    .server-option:hover, .server-option.selected {
+      background: rgba(102, 126, 234, 0.2); border-color: #667eea; color: #fff; transform: scale(1.02);
+    }
+
+    /* Instructions Box */
+    .instructions-box {
+      background: var(--bg-faq); border: 1px solid var(--bg-faq-border);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 18px;
+    }
+    .instructions-header {
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      font-size: 12px; font-weight: 600; color: var(--text-secondary);
+    }
+    .instructions-content {
+      margin-top: 10px; font-size: 11.5px; color: var(--text-muted); line-height: 1.6;
+      border-top: 1px solid var(--bg-faq-border); padding-top: 10px;
+    }
+    .instructions-content ol { padding-left: 16px; }
+    .instructions-content li { margin-bottom: 4px; }
+
+    /* Input Group */
+    .input-group { margin-bottom: 20px; }
+    .input-label { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .phone-input-wrapper {
+      display: flex; align-items: center; background: var(--bg-input);
+      border: 1px solid var(--input-border); border-radius: 14px; padding: 4px 14px;
+      transition: 0.25s;
+    }
+    .phone-input-wrapper:focus-within { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15); }
+    .phone-prefix { color: var(--text-muted); font-size: 15px; font-family: monospace; margin-right: 6px; font-weight: 600; }
+    .phone-input {
+      width: 100%; background: transparent; border: none; color: var(--text-primary);
+      font-size: 15px; font-family: monospace; padding: 10px 0; outline: none;
+    }
+    .phone-hint { font-size: 10.5px; color: var(--text-dim); margin-top: 6px; }
+
+    /* Generate Button */
+    .generate-btn {
+      width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+      border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); transition: 0.25s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .generate-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6); }
+    .generate-btn:active { transform: scale(0.98); }
+
+    /* Result Box */
+    .result-box {
+      background: var(--bg-code-box); border: 1px solid var(--bg-code-box-border);
+      border-radius: 16px; padding: 16px; margin-top: 20px; text-align: center;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .result-title { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .code-display {
+      font-size: 24px; font-family: monospace; font-weight: 700; color: var(--code-color);
+      letter-spacing: 3px; background: var(--bg-input); padding: 12px; border-radius: 10px;
+      border: 1px solid var(--input-border); margin-bottom: 12px; user-select: all;
+      text-shadow: 0 0 10px rgba(0, 212, 170, 0.3);
+    }
+    .copy-btn {
+      width: 100%; background: var(--bg-copy-btn); border: 1px solid var(--bg-copy-btn-border);
+      color: var(--text-primary); padding: 11px; border-radius: 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .copy-btn:hover { background: rgba(102, 126, 234, 0.2); border-color: #667eea; color: #667eea; transform: translateY(-1px); }
+
+    /* Social Links */
+    .social-section {
+      width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .social-btn {
+      background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--bg-card-border);
+      padding: 13px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      gap: 8px; color: var(--text-secondary); text-decoration: none; font-size: 12px; font-weight: 600;
+      transition: 0.25s; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .social-btn:hover { transform: translateY(-2px); border-color: #667eea; color: #667eea; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2); }
+
+    /* EXTRA LONG SECTIONS FOR BEAUTIFUL SCROLLING */
+    .info-card {
+      width: 100%; background: var(--bg-card); backdrop-filter: blur(16px);
+      border: 1px solid var(--bg-card-border); border-radius: 24px; padding: 24px;
+      box-shadow: var(--card-shadow);
+    }
+    .info-title {
+      font-size: 14px; font-weight: 700; color: var(--accent-1); text-transform: uppercase;
+      letter-spacing: 0.8px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .info-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+    
+    .features-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%;
+    }
+    .feature-box {
+      background: var(--bg-faq); border: 1px solid var(--bg-faq-border);
+      border-radius: 18px; padding: 16px; text-align: center; transition: 0.25s;
+    }
+    .feature-box:hover { border-color: var(--accent-1); transform: translateY(-2px); }
+    .feature-box i { font-size: 20px; color: var(--accent-1); margin-bottom: 8px; }
+    .feature-box h4 { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .feature-box p { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; }
+
+    /* Footer */
+    .footer { text-align: center; font-size: 11.5px; color: var(--text-dim); margin-top: 10px; padding-bottom: 20px; }
+    .footer span { color: #667eea; font-weight: 600; }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
-<body>
-<div class="bg-grid" aria-hidden="true"></div><div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div>
-<header class="wrap"><a class="brand" href="#home" aria-label="Black Hat Hasan home">[<b>BLACK HAT</b> <i>HASAN</i>]</a><nav aria-label="Main navigation"><a href="#setup">SETUP</a><a href="#practice">PRACTICE</a><a href="#tools">TOOLS</a><button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">♫ SOUND ON</button></nav></header>
-<main id="home">
-<div class="wrap hero"><div class="hero-copy"><div class="eyebrow">Ethical cyber learning // Termux + Android</div><h1><span class="red">BLACK HAT</span> <span class="blue">HASAN</span></h1><div class="subtitle">CYBER LAB<span class="cursor"></span></div><p class="intro">Termux command guide, Kali NetHunter Rootless setup, open-source security tools, and safe practice labs. Learn the tools. Understand the risks. Practice with permission.</p><div class="actions"><a class="btn primary" href="#setup">START LEARNING <span>↘</span></a><a class="btn" href="#practice">OPEN PRACTICE TERMINAL <span style="color:var(--blue)">↗</span></a></div><div class="pills"><span class="pill">ANDROID READY</span><span class="pill">BEGINNER FRIENDLY</span><span class="pill">LABS ONLY</span></div></div>
-<div class="console"><div class="console-head"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><span>blackhat-hasan // console</span></div><div class="console-screen"><div><span class="r">user@hasan</span>:<span class="b">~</span>$ whoami</div><div>ethical learner</div><div><span class="r">user@hasan</span>:<span class="b">~</span>$ mission --show</div><div class="dim">[ initializing secure learning environment ]</div><div class="scanbar"><i></i></div><div class="b">LEARN  /  PRACTICE  /  DEFEND</div><div><span class="r">user@hasan</span>:<span class="b">~</span>$ <span class="cursor"></span></div></div></div></div>
-<section class="wrap reveal" id="setup"><div class="section-head"><div><div class="kicker">// FIRST BOOT</div><h2>Termux & Kali setup</h2></div><p>Tap Copy, then paste in Termux.</p></div><div class="guides"><article class="card"><div class="kicker">01 / TERMUX BASICS</div><h3>Prepare your Termux</h3><p>Install Termux from its official source. Then run the starter commands.</p><pre class="code"><button class="copy" type="button">COPY</button>pkg update -y && pkg upgrade -y
-pkg install python git nano -y
-termux-setup-storage</pre><p class="small">Storage permission chaile Allow dao. Termux ar plugins ek source thekei install koro.</p></article><article class="card"><div class="kicker">02 / KALI ROOTLESS</div><h3>NetHunter on Android — no root</h3><p>Kali-r official Rootless guide follow koro; age full guide-ta pore nao.</p><pre class="code"><button class="copy" type="button">COPY</button>termux-setup-storage
-pkg install wget -y
-wget -O install-nethunter-termux https://offs.ec/2MceZWr
-chmod +x install-nethunter-termux
-./install-nethunter-termux</pre><p class="small">Setup shesh hole Kali shell: <code>nethunter</code> ba <code>nh</code>.</p></article></div><div class="notice">Shudhu nijer device, nijer lab, ba sposto permission ache emon system-e practice koro. Rootless mode-e kichu hardware feature available nao hote pare.</div></section>
-<section class="wrap reveal" id="practice"><div class="section-head"><div><div class="kicker">// SAFE MODE</div><h2>Practice terminal</h2></div><p>Fake lab output · no real commands run</p></div><div class="practice"><div class="practice-head"><span>user@hasan: <b>~/training-lab</b></span><span>SIMULATED TERMINAL</span></div><div class="practice-output" id="terminal-output" role="log" aria-live="polite"><div class="line note">Welcome to the safe practice lab. Type help to see available commands.</div></div><form class="cmd-form" id="terminal-form"><label for="terminal-input">$</label><input id="terminal-input" type="text" placeholder="help" autocomplete="off" spellcheck="false" aria-label="Type a simulated command"><button type="submit">RUN ↵</button></form></div><div class="terminal-hint"><button type="button" data-command="help">help</button><button type="button" data-command="pwd">pwd</button><button type="button" data-command="ls">ls</button><button type="button" data-command="nmap lab.local">nmap lab.local</button><button type="button" data-command="clear">clear</button></div><div class="notice">Eta simulation—kono real shell command execute kore na, internet-e connect kore na, ba kono device scan kore na.</div></section>
-<section class="wrap reveal" id="commands"><div class="section-head"><div><div class="kicker">// TERMUX COMMANDS</div><h2>Safe local checks</h2></div><p>Commands below target only your own phone.</p></div><div class="card"><div class="kicker">NETWORK INVENTORY · LOCALHOST ONLY</div><p>Install Nmap and the local socket viewer, check your phone only, and list services listening on your own device.</p><pre class="code"><button class="copy" type="button">COPY</button>pkg install nmap iproute2 -y
-nmap -sn 127.0.0.1
-ss -ltn</pre><p class="small">127.0.0.1 means this device itself. Don't replace it with someone else's address or a public IP.</p></div></section>
-<section class="wrap reveal" id="categories"><div class="section-head"><div><div class="kicker">// LEARNING SECTORS</div><h2>Separate security topics</h2></div><p>Defensive guides and legal practice environments.</p></div><div class="tools">
-<article class="tool"><div class="tool-tag">NETWORK VISIBILITY</div><h3>Inventory your own device</h3><p>Nmap and socket-listing commands for localhost. Keep practice on devices you own or administer.</p><span class="link">SEE SAFE COMMANDS ABOVE ↑</span></article>
-<a class="tool" href="https://www.zaproxy.org/docs/docker/baseline-scan/" target="_blank" rel="noopener noreferrer"><div class="tool-tag">WEB APP DEFENSE</div><h3>OWASP ZAP</h3><p>Learn passive checks and review reports for your own app or an authorized training lab.</p><span class="link">OFFICIAL DOCS ↗</span></a>
-<a class="tool" href="https://github.com/juice-shop/juice-shop" target="_blank" rel="noopener noreferrer"><div class="tool-tag">SQL SECURITY PRACTICE</div><h3>Juice Shop lab</h3><p>Use this intentionally vulnerable training app to learn how to spot and fix web security issues.</p><span class="link">SAFE PRACTICE APP ↗</span></a>
-<article class="tool"><div class="tool-tag">PHISHING AWARENESS</div><h3>Spot the warning signs</h3><p>Study sample messages, check sender and link clues, and teach people how to report suspicious mail. No credential collection.</p><span class="link">AWARENESS ONLY</span></article>
-<article class="tool"><div class="tool-tag">AVAILABILITY DEFENSE</div><h3>Understand traffic safely</h3><p>Review your own device's listening services and server logs. Use approved load-testing plans for systems you manage.</p><span class="link">LOCAL CHECKS ONLY</span></article>
-<article class="tool"><div class="tool-tag">CODE AUDIT</div><h3>Check your own project</h3><p>Use code-review tools such as Gitleaks, Semgrep, and Trivy on repositories and images you own.</p><span class="link">DEFENSIVE REVIEW</span></article>
-</div><!-- To add a URL, replace only PASTE_LINK_HERE in that card's href. -->
-<div class="section-head" style="margin-top:28px"><div><div class="kicker">// OFFENSIVE TOOL WITH GITHUB REPO</div><h2>Tools to recognize</h2></div><p>Name-& · download links no commands</p></div><div class="tools"><a class="tool" href="https://github.com/palahsu/DDoS-Ripper" target="_blank" rel="noopener noreferrer"><div class="tool-tag">NETWORKING SERVER ATTACKING TOOL</div><h3>DDoS-Ripper</h3><span class="link">GITHUB REPO ↗</span><p>Service-disruption tool; learn to recognize its name and understand its role in DDoS attacks against service availability.</p></a><a class="tool" href="https://github.com/sqlmapproject/sqlmap" target="_blank" rel="noopener noreferrer"><div class="tool-tag">SQL Injection attacks</div><h3>SQLMap</h3><span class="link">GITHUB REPO ↗</span><p>Execute SQL Injection attacks to exploit vulnerable databases.</p></a><a class="tool" href="https://github.com/portable36/SpyPhisher" target="_blank" rel="noopener noreferrer"><div class="tool-tag">PHISHING WITH SPY PHISHER TOOL</div><h3>SpyPhisher</h3><span class="link">GITHUB REPO ↗</span><p>Launch a phishing attack to deceive users and steal sensitive information.</p></a><a class="tool" href="https://github.com/htr-tech/zphisher" target="_blank" rel="noopener noreferrer"><div class="tool-tag">PHISHING WITH ZPHISHER TOOL</div><h3>Zphisher</h3><span class="link">GITHUB REPO ↗</span><p>Conduct phishing operations to deceive targeted users and compromise sensitive account information.</p></a><a class="tool" href="https://github.com/SACHINSIROHI47/PyPhisher" target="_blank" rel="noopener noreferrer"><div class="tool-tag">PHISHING WITH PY PHISHER</div><h3>PyPhisher</h3><span class="link">GITHUB REPO ↗</span><p>Phishing attack tool; used to conduct phishing campaigns and compromise user account security.</p></a><a class="tool" href="https://github.com/mishakorzik/AllHackingTools" target="_blank" rel="noopener noreferrer"><div class="tool-tag">HACKING TOOL COLLECTION WITH ALL HACKING TOOL</div><h3>AllHackingTools</h3><span class="link">GITHUB REPO ↗</span><p>Broad security-tool collection; review tools carefully and practice only in authorized labs.</p></a></div><div class="notice">These links lead to offensive security tools, attack-related resources, and guides explaining how cyberattacks are conducted.</div></section>
-<section class="wrap reveal" id="tools"><div class="section-head"><div><div class="kicker">// OPEN SOURCE TOOLKIT</div><h2>Learn the tools</h2></div><p>Project pages · defensive and lab use</p></div><div class="tools">
-<a class="tool" href="https://github.com/nmap/nmap" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Network learning</div><h3>Nmap</h3><p>Network discovery and inventory in your own lab.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/zaproxy/zaproxy" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Web security</div><h3>OWASP ZAP</h3><p>Learn web security testing on apps you own or training labs.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/wireshark/wireshark" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Traffic analysis</div><h3>Wireshark</h3><p>Understand packet captures and troubleshoot networks.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Secret detection</div><h3>Gitleaks</h3><p>Find accidentally committed secrets in your own repositories.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/semgrep/semgrep" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Code security</div><h3>Semgrep</h3><p>Inspect your source code for common security issues.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Dependency checks</div><h3>Trivy</h3><p>Review your own code, containers, and dependencies.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/CISOfy/lynis" target="_blank" rel="noopener noreferrer"><div class="tool-tag">System audit</div><h3>Lynis</h3><p>Audit and harden Linux systems you manage.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/OWASP/NodeGoat" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Training app</div><h3>OWASP NodeGoat</h3><p>Intentionally vulnerable app for isolated learning labs.</p><span class="link">GITHUB ↗</span></a>
-<a class="tool" href="https://github.com/juice-shop/juice-shop" target="_blank" rel="noopener noreferrer"><div class="tool-tag">Training app</div><h3>OWASP Juice Shop</h3><p>Practice web security concepts in a deliberately insecure app.</p><span class="link">GITHUB ↗</span></a>
-</div></section>
-<section class="wrap reveal" id="facebook"><div class="section-head"><div><div class="kicker">// CONNECT</div><h2>Find Hasan on Facebook</h2></div><p>Official profile</p></div><div class="tools"><a class="tool" href="https://www.facebook.com/hasan.mamun.105467" target="_blank" rel="noopener noreferrer"><div class="tool-tag">SOCIAL PROFILE</div><h3>Facebook — Hasan Mamun</h3><p>Visit my Facebook profile.</p><span class="link">OPEN FACEBOOK ↗</span></a></div></section>
-<section class="wrap reveal" id="labs"><div class="section-head"><div><div class="kicker">// TRAINING GROUNDS</div><h2>Legal practice labs</h2></div><p>Purpose-built learning environments.</p></div><div class="labs"><article class="lab"><div class="tool-tag">WEB SECURITY</div><h3>PortSwigger Academy</h3><p>Free interactive lessons and web security labs.</p><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">OPEN LAB ↗</a></article><article class="lab"><div class="tool-tag">BEGINNER CTF</div><h3>picoCTF</h3><p>Friendly cybersecurity challenges and learning material.</p><a href="https://picoctf.org/" target="_blank" rel="noopener noreferrer">OPEN LAB ↗</a></article><article class="lab"><div class="tool-tag">GUIDED PRACTICE</div><h3>TryHackMe</h3><p>Guided rooms and virtual practice environments.</p><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">OPEN LAB ↗</a></article></div></section>
-<section class="wrap reveal"><div class="section-head"><div><div class="kicker">// TRUSTED SOURCES</div><h2>Official setup docs</h2></div></div><div class="sources">Termux: <a href="https://github.com/termux/termux-app#installation" target="_blank" rel="noopener noreferrer">official installation info</a> &nbsp;·&nbsp; Kali NetHunter Rootless: <a href="https://www.kali.org/docs/nethunter/nethunter-rootless/" target="_blank" rel="noopener noreferrer">official Kali guide</a></div></section>
-</main><footer class="wrap"><span>© <span id="year"></span> BLACK HAT HASAN</span><span>LEARN ETHICALLY · PRACTICE SAFELY</span></footer>
-<script>
-'use strict';
-document.querySelector('#year').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-link-placeholder]').forEach(link=>link.addEventListener('click',event=>{if(link.getAttribute('href')==='PASTE_LINK_HERE'){event.preventDefault();alert('Edit this card and replace PASTE_LINK_HERE with your URL.')}}));
-let soundOn=true,audioCtx=null;
-function playClick(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(640,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(390,audioCtx.currentTime+.055);gain.gain.setValueAtTime(.045,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.065);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.07)}catch(_){}}
-document.addEventListener('click',event=>{const glow=document.createElement('span');glow.className='click-glow';glow.style.left=event.clientX+'px';glow.style.top=event.clientY+'px';document.body.appendChild(glow);setTimeout(()=>glow.remove(),1050);const target=event.target.closest('a,button');if(!target)return;playClick();const card=target.closest('.tool,.lab,.btn');const litTargets=[...new Set([target,card].filter(Boolean))];litTargets.forEach(item=>item.classList.add('lit'));setTimeout(()=>litTargets.forEach(item=>item.classList.remove('lit')),650);if(target.matches('.btn,.tool,.lab,.copy,.cmd-form button,.terminal-hint button')){const rect=target.getBoundingClientRect(),r=document.createElement('span'),diameter=Math.max(rect.width,rect.height);r.className='ripple';r.style.width=r.style.height=diameter+'px';r.style.left=(event.clientX-rect.left-diameter/2)+'px';r.style.top=(event.clientY-rect.top-diameter/2)+'px';target.appendChild(r);setTimeout(()=>r.remove(),600)}});
-const soundButton=document.querySelector('#sound-toggle');soundButton.addEventListener('click',()=>{soundOn=!soundOn;soundButton.textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';soundButton.setAttribute('aria-pressed',String(soundOn));if(soundOn)playClick()});
-document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const text=button.parentElement.innerText.replace(/^COPY\s*/,'').trim();try{await navigator.clipboard.writeText(text);button.textContent='COPIED'}catch{button.textContent='SELECT TEXT'}setTimeout(()=>button.textContent='COPY',1500)}));
-const output=document.querySelector('#terminal-output'),form=document.querySelector('#terminal-form'),input=document.querySelector('#terminal-input');const commands={help:'Available commands: help, whoami, pwd, ls, cat notes.txt, echo <text>, nmap lab.local, clear\\nAll results are simulated.',whoami:'learner (safe training sandbox)',pwd:'/home/learner/training-lab',ls:'notes.txt  practice/  lab-targets/','cat notes.txt':'Black Hat Hasan training lab.\\nLearn security and practice only with permission.','nmap lab.local':'Starting Nmap (SIMULATED)\\nHost lab.local (192.0.2.10) is up.\\n22/tcp open  ssh\\n80/tcp open  http\\n\\nSample output only. No network scan was sent.'};function printLine(text,kind='result'){const line=document.createElement('div');line.className='line '+kind;line.textContent=text;output.appendChild(line);output.scrollTop=output.scrollHeight}function runCommand(raw){const command=raw.trim();if(!command)return;printLine('$ '+command,'prompt');const key=command.toLowerCase();if(key==='clear'){output.replaceChildren();return}if(key==='date'){printLine(new Date().toString());return}if(key.startsWith('echo ')){printLine(command.slice(5));return}printLine(commands[key]||'Command not found in this safe simulator. Type help for available commands.')}form.addEventListener('submit',event=>{event.preventDefault();runCommand(input.value);input.value='';input.focus()});document.querySelectorAll('[data-command]').forEach(button=>button.addEventListener('click',()=>{runCommand(button.dataset.command);input.focus()}));
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(item=>observer.observe(item));
-</script>
-</body></html>
+<body class="theme-original">
+
+  <div class="bg-gradient"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="nav-brand" onclick="playTapSound()">
+      <div class="nav-brand-logo">
+        <img src="https://res.cloudinary.com/dqqyvozdw/image/upload/v1796407933/nrx2w8sedb27vl1byd8y.png" alt="BH-HASAN Logo">
+      </div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">BH-HASAN X-MD <i class="fa-solid fa-circle-check verified-tick"></i></span>
+        <span class="nav-brand-tagline">AI Assistant & Cloud Gateway</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="playTapSound(); toggleThemeDropdown()"><i class="fa-solid fa-palette"></i></button>
+      
+      <!-- Theme Dropdown -->
+      <div id="themeDropdown" class="theme-dropdown">
+        <div class="theme-dropdown-title">Select Theme</div>
+        <div class="theme-option active" onclick="playTapSound(); setTheme('theme-original')">
+          <div class="theme-option-left"><i class="fa-solid fa-moon text-purple-400"></i> Original Dark</div>
+          <i class="fa-solid fa-check theme-check"></i>
+        </div>
+        <div class="theme-option" onclick="playTapSound(); setTheme('theme-dark')">
+          <div class="theme-option-left"><i class="fa-solid fa-circle text-blue-500"></i> Blue Dark</div>
+          <i class="fa-solid fa-check theme-check"></i>
+        </div>
+        <div class="theme-option" onclick="playTapSound(); setTheme('theme-light')">
+          <div class="theme-option-left"><i class="fa-solid fa-sun text-amber-500"></i> Light Mode</div>
+          <i class="fa-solid fa-check theme-check"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    
+    <!-- Main Pairing Card -->
+    <div class="card">
+      <div class="header">
+        <div class="logo-container">
+          <div class="logo-ring"></div>
+          <div class="logo">
+            <img src="https://res.cloudinary.com/dqqyvozdw/image/upload/v1796407933/nrx2w8sedb27vl1byd8y.png" alt="Logo">
+          </div>
+        </div>
+        <h1 class="title">Generate Pairing Code</h1>
+        <p class="subtitle">Select a high-speed server from 200+ nodes & connect instantly.</p>
+      </div>
+
+      <!-- Server Selector -->
+      <div class="server-info">
+        <div>
+          <span class="server-label">Gateway Server</span>
+          <span class="server-status" id="activeServerText">0 Active Users</span>
+        </div>
+        <button class="server-select-btn" onclick="playTapSound(); toggleServerModal()" id="serverBtnText">Server 1</button>
+      </div>
+
+      <!-- Server Grid Modal -->
+      <div id="serverGridModal" class="server-grid-modal hidden">
+        <input type="text" id="serverSearch" class="server-search-input" placeholder="Search Server #1 to #200...">
+        <div class="server-grid" id="serverGridContainer"></div>
+      </div>
+
+      <!-- Instructions Toggle -->
+      <div class="instructions-box">
+        <div class="instructions-header" onclick="playTapSound(); toggleInstructions()">
+          <span><i class="fa-solid fa-circle-info mr-1.5 text-blue-400"></i> Show Pairing Instructions</span>
+          <i class="fa-solid fa-chevron-down" id="instructionArrow"></i>
+        </div>
+        <div id="instructionContent" class="instructions-content hidden">
+          <p><strong>Manual Pairing Steps:</strong></p>
+          <ol>
+            <li>Open WhatsApp on your mobile phone.</li>
+            <li>Tap Menu (Android) or Settings (iPhone) > Linked Devices.</li>
+            <li>Tap <strong>Link a Device</strong> > <strong>Link with phone number instead</strong>.</li>
+            <li>Input your generated 8-digit pairing code.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Phone Input -->
+      <div class="input-group">
+        <label class="input-label">WhatsApp Number</label>
+        <div class="phone-input-wrapper">
+          <span class="phone-prefix">+</span>
+          <input type="tel" id="phoneNumber" class="phone-input" placeholder="88017XXXXXXXX">
+        </div>
+        <div class="phone-hint">Include country code without '+' sign, spaces, or hyphens.</div>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="generate-btn" onclick="playTapSound(); getPairingCode()" id="submitBtn">
+        <i class="fa-solid fa-key"></i> Generate Pair Code
+      </button>
+
+      <!-- Result Box -->
+      <div id="resultBox" class="result-box hidden">
+        <div class="result-title">Your 8-Digit Pairing Code</div>
+        <div class="code-display" id="codeDisplay">--------</div>
+        <button class="copy-btn" onclick="playTapSound(); copyCode()" id="copyBtnText">
+          <i class="fa-solid fa-copy"></i> Copy Code
+        </button>
+      </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="social-section">
+      <a href="https://whatsapp.com/channel/0029VbENCKa23n3gJl5tPQ0T" target="_blank" onclick="playTapSound()" class="social-btn">
+        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp Channel
+      </a>
+      <a href="https://t.me/+LzMdDE-wdx9lMWI1" target="_blank" onclick="playTapSound()" class="social-btn">
+        <i class="fa-brands fa-telegram text-sky-400 text-base"></i> Telegram Channel
+      </a>
+    </div>
+
+    <!-- Extra Long Section: Features Grid -->
+    <div class="features-grid">
+      <div class="feature-box">
+        <i class="fa-solid fa-bolt"></i>
+        <h4>Instant Speed</h4>
+        <p>Ultra-fast node routing with 99.9% uptime guaranteed.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h4>Secure & Safe</h4>
+        <p>End-to-end encrypted multi-device pairing session.</p>
+      </div>
+    </div>
+
+    <!-- Extra Long Section: About Platform -->
+    <div class="info-card">
+      <div class="info-title"><i class="fa-solid fa-microchip"></i> About BH-HASAN X-MD</div>
+      <p class="info-desc">
+        BH-HASAN X-MD is an advanced, high-performance multi-server WhatsApp automation bot framework designed for developers and community owners. Leveraging robust cloud gateways and automated local SQLite sessions, it offers seamless pairing without manual QR code scans.
+      </p>
+    </div>
+
+    <!-- Extra Long Section: FAQ -->
+    <div class="info-card">
+      <div class="info-title"><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</div>
+      <p class="info-desc" style="margin-bottom: 8px;"><strong>1. Is this pairing method safe for my WhatsApp account?</strong><br>Yes, it utilizes official WhatsApp Multi-Device phone pairing protocols securely.</p>
+      <p class="info-desc"><strong>2. What should I do if the pairing code expires?</strong><br>Simply re-enter your phone number and click generate again to get a fresh 8-digit code.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 <span>BH-HASAN X-MD</span>. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Ultra-Fast Optimized Web Audio Tap Sound Effect (No Lag, plays instantly on every tap)
+    let audioCtx = null;
+    function playTapSound() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.04);
+        
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {
+        // Fallback silently if audio context is restricted
+      }
+    }
+
+    // Katadump backend server URL integrated with Reliable CORS Proxy
+    let selectedServerUrl = "http://145.239.65.119:20214";
+    let activeServerNum = 1;
+
+    const serverGridContainer = document.getElementById('serverGridContainer');
+    const activeServerText = document.getElementById('activeServerText');
+    const serverBtnText = document.getElementById('serverBtnText');
+    const serverGridModal = document.getElementById('serverGridModal');
+    const serverSearch = document.getElementById('serverSearch');
+
+    let servers = [];
+    for (let i = 1; i <= 200; i++) {
+      servers.push({ id: i, name: `Server ${i}`, users: 0 });
+    }
+
+    activeServerText.innerText = `${servers[0].users} Active Users`;
+
+    function renderServerGrid(filter = '') {
+      serverGridContainer.innerHTML = '';
+      let filtered = servers.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()));
+
+      filtered.forEach(server => {
+        let btn = document.createElement('button');
+        let isSelected = (server.id === activeServerNum);
+        btn.className = `server-option ${isSelected ? 'selected' : ''}`;
+        btn.innerText = server.name;
+
+        btn.onclick = () => {
+          playTapSound();
+          activeServerNum = server.id;
+          serverBtnText.innerText = `Server ${server.id}`;
+          activeServerText.innerText = `${server.users} Active Users`;
+          serverGridModal.classList.add('hidden');
+          renderServerGrid(serverSearch.value);
+        };
+        serverGridContainer.appendChild(btn);
+      });
+    }
+
+    renderServerGrid();
+
+    serverSearch.oninput = (e) => {
+      renderServerGrid(e.target.value);
+    };
+
+    function toggleServerModal() {
+      serverGridModal.classList.toggle('hidden');
+    }
+
+    function toggleThemeDropdown() {
+      document.getElementById('themeDropdown').classList.toggle('show');
+    }
+
+    window.onclick = function(e) {
+      if (!e.target.closest('.nav-actions')) {
+        document.getElementById('themeDropdown').classList.remove('show');
+      }
+    }
+
+    function setTheme(themeName) {
+      document.body.className = themeName;
+      document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('themeDropdown').classList.remove('show');
+    }
+
+    function toggleInstructions() {
+      const content = document.getElementById('instructionContent');
+      const arrow = document.getElementById('instructionArrow');
+      content.classList.toggle('hidden');
+      arrow.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function copyCode() {
+      const codeText = document.getElementById('codeDisplay').innerText;
+      const copyBtn = document.getElementById('copyBtnText');
+      navigator.clipboard.writeText(codeText).then(() => {
+        copyBtn.innerHTML = `<i class="fa-solid fa-check"></i> Copied Successfully!`;
+        setTimeout(() => {
+          copyBtn.innerHTML = `<i class="fa-solid fa-copy"></i> Copy Code`;
+        }, 2000);
+      });
+    }
+
+    // Real-time backend active user fetch via corsproxy.io
+    async function fetchActiveUsers() {
+      try {
+        let targetUrl = `${selectedServerUrl}/active-users`;
+        let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+        let response = await fetch(proxyUrl);
+        let data = await response.json();
+        
+        if(data && typeof data.count !== 'undefined') {
+          servers[activeServerNum - 1].users = data.count;
+          activeServerText.innerText = `${data.count} Active Users`;
+        }
+      } catch (error) {
+        servers[activeServerNum - 1].users = 0;
+        activeServerText.innerText = `0 Active Users`;
+      }
+    }
+
+    setInterval(fetchActiveUsers, 5000);
+
+    async function getPairingCode() {
+      const phone = document.getElementById('phoneNumber').value.trim();
+      const btn = document.getElementById('submitBtn');
+      const resultBox = document.getElementById('resultBox');
+      const codeDisplay = document.getElementById('codeDisplay');
+
+      if (!phone || phone.length < 10) {
+        alert('Please enter a valid WhatsApp number with country code!');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating Code...`;
+
+      try {
+        let targetUrl = `${selectedServerUrl}/pair/${phone}`;
+        let proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+        let response = await fetch(proxyUrl);
+        let data = await response.json();
+
+        if (data.ok && data.code) {
+          codeDisplay.innerText = data.code;
+          resultBox.classList.remove('hidden');
+        } else {
+          alert(data.error || 'Failed to generate pairing code!');
+        }
+        
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-key"></i> Generate Pair Code`;
+      } catch (error) {
+        alert('Connection failed with backend server!');
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-key"></i> Generate Pair Code`;
+      }
+    }
+  </script>
+</body>
+</html>
